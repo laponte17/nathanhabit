@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação - Modo Monge V2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f F7;
+        }
+        .monk-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        .monk-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .non-negotiable {
+            border-left: 5px solid #2563eb;
+            background-color: #eff6ff;
+        }
+        .mental-health {
+            border-left: 5px solid #10b981;
+            background-color: #ecfdf5;
+        }
+        .monk-mode-title {
+            color: #2563eb;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .task-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        .task-list li:last-child {
+            border-bottom: none;
+        }
+        .task-list input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .done label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 monk-mode-title">
+            🎯 Seu Monk Mode: Disciplina e Autocontrole
+        </h1>
+        <p class="text-center text-gray-600 mb-8">
+            Plano de Ação Imediato para 21 Dias. Lembre-se: <strong>Foco na Execução, não na Perfeição.</strong>
+        </p>
+
+        <!-- Seção de Status Diário (Abertura) -->
+        <div id="daily-status" class="monk-card p-6 rounded-xl shadow-lg mb-8 bg-yellow-50">
+            <h2 class="text-2xl font-bold text-yellow-700 mb-4">Status & Foco do Dia</h2>
+            <p class="text-lg mb-2">🗓️ Hoje é dia: <span id="current-date" class="font-semibold text-yellow-900"></span></p>
+            <p class="text-lg">⭐ Sua Prioridade #1: <span class="font-semibold text-yellow-900">Estabilidade Financeira e Paz (Construindo a Casa e a Confiança)</span></p>
+        </div>
+
+        <!-- Seção 1: Regras Inegociáveis (Monk Mode Core) -->
+        <div class="monk-card p-6 rounded-xl shadow-lg mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">1. As 3 Regras Inegociáveis (Non-Negotiables)</h2>
+            <p class="text-gray-600 mb-6">Estas devem ser cumpridas <strong>sem exceção</strong>. Elas combatem seus pontos fracos.</p>
+
+            <ul id="non-negotiable-list" class="space-y-4 task-list">
+                <li class="non-negotiable p-3 rounded-lg flex items-start">
+                    <input type="checkbox" id="nn-1" class="mt-1">
+                    <label for="nn-1" class="font-semibold text-lg">❌ **NÃO VÍCIOS/FUMAR:** Sem cigarros, álcool ou qualquer fuga em momentos de estresse. **Mecanismo de Substituição:** Use a oração, exercício ou ligue para Dona Mariana IMEDIATAMENTE.</label>
+                </li>
+                <li class="non-negotiable p-3 rounded-lg flex items-start">
+                    <input type="checkbox" id="nn-2" class="mt-1">
+                    <label for="nn-2" class="font-semibold text-lg">🏋️ **EXERCÍCIO:** Mínimo de 30 minutos de atividade física (caminhada, treino em casa, o que for possível). Não negocie com a dor de cabeça e sim com o movimento.</label>
+                </li>
+                <li class="non-negotiable p-3 rounded-lg flex items-start">
+                    <input type="checkbox" id="nn-3" class="mt-1">
+                    <label for="nn-3" class="font-semibold text-lg">💡 **FOCO INTENSO (Planejar e Executar):** 15 min de planejamento (definir a Única Tarefa Mais Importante) + 60 min de execução ininterrupta (Deep Work).</label>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Seção 1.5: Saúde Mental e Antivazio -->
+        <div class="monk-card p-6 rounded-xl shadow-lg mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">1.5. Saúde Mental (Combate ao Vazio)</h2>
+            <p class="text-gray-600 mb-6">A ansiedade está drenando sua energia. Use estas práticas para processar emoções.</p>
+
+            <ul id="mental-health-list" class="space-y-4 task-list">
+                <li class="mental-health p-3 rounded-lg flex items-start">
+                    <input type="checkbox" id="mh-1" class="mt-1">
+                    <label for="mh-1" class="font-semibold text-lg text-green-700">🙏 **CONEXÃO ESPIRITUAL:** Oração/Leitura da Bíblia (antes de começar o dia). Mantenha a comunhão com o Pai.</label>
+                </li>
+                 <li class="mental-health p-3 rounded-lg flex items-start">
+                    <input type="checkbox" id="mh-2" class="mt-1">
+                    <label for="mh-2" class="font-semibold text-lg text-green-700">✍️ **JORNAL DIÁRIO:** Dedique 5 minutos para escrever sobre suas preocupações/ansiedades (o que te faria "fumar" hoje). Jogue no papel em vez de engolir.</label>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Seção 2: Otimização do Ambiente e Consumo -->
+        <div class="monk-card p-6 rounded-xl shadow-lg mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">2. Otimização do Ambiente e Consumo</h2>
+            <p class="text-gray-600 mb-6">Prepare seu espaço e sua mente para o sucesso.</p>
+
+            <ul id="environment-list" class="space-y-2 task-list">
+                <li>
+                    <input type="checkbox" id="env-1">
+                    <label for="env-1">**Limpeza do Ambiente:** Organize sua mesa de trabalho e quarto (Combate o caos mental).</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="env-2">
+                    <label for="env-2">**Rotina Digital:** Limpe os apps desnecessários do celular. Desligue notificações de redes sociais e jogos.</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="env-3">
+                    <label for="env-3">**Consumo Consciente:** Assista/Ouça 1h de conteúdo sobre finanças, empreendedorismo ou desenvolvimento pessoal (ex: Social Media, gestão de tempo).</label>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Seção 3: Alinhamento de Relacionamento (Prioridade Máxima) -->
+        <div class="monk-card p-6 rounded-xl shadow-lg mb-8 bg-red-50 border-red-200">
+            <h2 class="text-3xl font-bold text-red-700 mb-4">3. Alinhamento com Dona Mariana</h2>
+            <p class="text-gray-600 mb-6">Transformar a comunicação é sua maior vitória agora. Foco em Transparência e Prioridade.</p>
+
+            <ul id="relationship-list" class="space-y-2 task-list">
+                <li>
+                    <input type="checkbox" id="rel-1">
+                    <label for="rel-1" class="font-medium text-red-600">**Alinhamento Diário (Gold Hour):** **(Presencial é o ideal)** Faça uma ligação/vídeo de 10-15 min no final do dia (ou antes de dormir) para conversar. Não discuta, apenas ouça, valide os sentimentos dela e apresente 1-2 pontos de progresso.</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="rel-2">
+                    <label for="rel-2">**Transparência Financeira:** Apresente de forma clara e simples a situação das contas (apenas a dela ou do casal). Diga onde o dinheiro está indo (investimento, dívida) e peça a opinião dela sobre o próximo passo.</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="rel-3">
+                    <label for="rel-3">**Ato Intencional:** Envie uma mensagem de carinho inesperada que não tenha ligação com trabalho/dívida/briga.</label>
+                </li>
+            </ul>
+        </div>
+
+         <!-- Botão de Reset e Dicas -->
+        <div class="text-center">
+            <button onclick="resetTasks()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300">
+                Reiniciar o Dia (Start Fresh)
+            </button>
+            <p class="text-gray-500 mt-4 text-sm">
+                *Suas tarefas serão salvas localmente no seu dispositivo. Use o botão "Reiniciar o Dia" para começar de novo a cada manhã.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        const lists = ['non-negotiable-list', 'mental-health-list', 'environment-list', 'relationship-list'];
+        
+        function saveTasks() {
+            const tasks = {};
+            lists.forEach(listId => {
+                const list = document.getElementById(listId);
+                tasks[listId] = Array.from(list.querySelectorAll('input[type="checkbox"]')).map(checkbox => checkbox.checked);
+            });
+            localStorage.setItem('monkModeTasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const savedTasks = JSON.parse(localStorage.getItem('monkModeTasks'));
+            if (savedTasks) {
+                lists.forEach(listId => {
+                    const list = document.getElementById(listId);
+                    const checkboxes = list.querySelectorAll('input[type="checkbox"]');
+                    if (savedTasks[listId]) {
+                        savedTasks[listId].forEach((isChecked, index) => {
+                            if (checkboxes[index]) {
+                                checkboxes[index].checked = isChecked;
+                                toggleDoneClass(checkboxes[index]);
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        function toggleDoneClass(checkbox) {
+            if (checkbox.checked) {
+                checkbox.parentNode.classList.add('done');
+            } else {
+                checkbox.parentNode.classList.remove('done');
+            }
+            saveTasks();
+        }
+
+        lists.forEach(listId => {
+            const list = document.getElementById(listId);
+            list.addEventListener('change', (event) => {
+                if (event.target.type === 'checkbox') {
+                    toggleDoneClass(event.target);
+                }
+            });
+        });
+
+        function resetTasks() {
+            if (confirm("Tem certeza que deseja REINICIAR as tarefas do Monk Mode para o novo dia?")) {
+                lists.forEach(listId => {
+                    const list = document.getElementById(listId);
+                    list.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.checked = false;
+                        checkbox.parentNode.classList.remove('done');
+                    });
+                });
+                localStorage.removeItem('monkModeTasks');
+                document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
+        }
+
+        // Inicializar a lista de tarefas
+        loadTasks();
+    </script>
+</body>
+</html>
